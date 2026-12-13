@@ -1,9 +1,32 @@
 public class BusquedaBinariaIterativa {
 
-    // TODO 2: Implementar búsqueda binaria iterativa sobre un arreglo ordenado.
-    // Usa inicio = 0, fin = datos.length - 1, while (inicio <= fin) y medio = inicio + (fin - inicio) / 2.
-    // Cuenta cada comparación y mide el tiempo total con System.nanoTime().
     public ResultadoBusqueda buscar(int[] datos, int objetivo) {
-        return new ResultadoBusqueda(-1, 0, 0L);
+        long inicioTiempo = System.nanoTime();
+
+        if (datos == null || datos.length == 0) {
+            long finTiempo = System.nanoTime();
+            return new ResultadoBusqueda(-1, 0, finTiempo - inicioTiempo);
+        }
+
+        int inicio = 0;
+        int fin = datos.length - 1;
+        int comparaciones = 0;
+
+        while (inicio <= fin) {
+            int medio = inicio + (fin - inicio) / 2;
+            comparaciones++;
+
+            if (datos[medio] == objetivo) {
+                long finTiempo = System.nanoTime();
+                return new ResultadoBusqueda(medio, comparaciones, finTiempo - inicioTiempo);
+            } else if (datos[medio] < objetivo) {
+                inicio = medio + 1;
+            } else {
+                fin = medio - 1;
+            }
+        }
+
+        long finTiempo = System.nanoTime();
+        return new ResultadoBusqueda(-1, comparaciones, finTiempo - inicioTiempo);
     }
 }
